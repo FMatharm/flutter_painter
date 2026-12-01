@@ -242,7 +242,8 @@ class _FlutterPainterWidget extends StatelessWidget {
                         child: _TextWidget(
                           child: _ShapeWidget(
                             child: _ObjectWidget(
-                              interactionEnabled: true,
+                              interactionEnabled:
+                                  value.settings.shape.factory == null,
                               child: CustomPaint(
                                 painter: Painter(drawables: value.drawables),
                               ),

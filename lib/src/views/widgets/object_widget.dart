@@ -159,7 +159,7 @@ class _ObjectWidgetState extends State<_ObjectWidget> {
                   angle: drawable.rotationAngle,
                   transformHitTests: true,
                   child: Container(
-                    child: !interactionEnabled
+                    child: (!interactionEnabled || drawable.locked)
                         ? widget
                         : MouseRegion(
                             cursor: drawable.locked
