@@ -159,13 +159,7 @@ class _ObjectWidgetState extends State<_ObjectWidget> {
                   angle: drawable.rotationAngle,
                   transformHitTests: true,
                   child: Container(
-                    child:
-                        (!interactionEnabled ||
-                            drawable.locked ||
-                            PainterController.of(
-                                  context,
-                                ).value.settings.shape.factory !=
-                                null)
+                    child: (!interactionEnabled || drawable.locked)
                         ? widget
                         : MouseRegion(
                             cursor: drawable.locked
