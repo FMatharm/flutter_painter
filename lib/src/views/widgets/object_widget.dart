@@ -697,8 +697,6 @@ class _ObjectWidgetState extends State<_ObjectWidget> {
     MapEntry<int, ObjectDrawable> entry,
     ScaleStartDetails details,
   ) {
-    if (!widget.interactionEnabled) return;
-
     final index = entry.key;
     final drawable = entry.value;
 
@@ -718,8 +716,6 @@ class _ObjectWidgetState extends State<_ObjectWidget> {
   ///
   /// Cleans up the object information.
   void onDrawableScaleEnd(MapEntry<int, ObjectDrawable> entry) {
-    if (!widget.interactionEnabled) return;
-
     final index = entry.key;
 
     // Using the index instead of [entry.value] is to prevent an issue
@@ -752,8 +748,6 @@ class _ObjectWidgetState extends State<_ObjectWidget> {
     MapEntry<int, ObjectDrawable> entry,
     ScaleUpdateDetails details,
   ) {
-    if (!widget.interactionEnabled) return;
-
     final index = entry.key;
     final drawable = entry.value;
     if (index < 0) return;
