@@ -142,10 +142,9 @@ class _ObjectWidgetState extends State<_ObjectWidget> {
               final drawable = entry.value;
               final selected = drawable == controller?.selectedObjectDrawable;
               final size = drawable.getSize(maxWidth: constraints.maxWidth);
-              final interactionEnabled =
-                  freeStyleSettings.mode == FreeStyleMode.none ||
-                  (freeStyleSettings.mode == FreeStyleMode.erase &&
-                      !drawable.erasable);
+              final interactionEnabled = widget.interactionEnabled &&
+                (freeStyleSettings.mode == FreeStyleMode.none ||
+                (freeStyleSettings.mode == FreeStyleMode.erase && !drawable.erasable));
               final widget = Padding(
                 padding: EdgeInsets.all(objectPadding),
                 child: SizedBox(width: size.width, height: size.height),
