@@ -180,7 +180,10 @@ class ImageDrawable extends ObjectDrawable {
         canvas.clipPath(Path()..addOval(destinationRect));
     }
 
-    final paint = Paint()..color = Color.fromRGBO(255, 255, 255, opacity);
+    final paint = Paint()
+      ..color = Color.fromRGBO(255, 255, 255, opacity)
+      // Always use proper resampling when the drawable is scaled.
+      ..filterQuality = FilterQuality.medium;;
     if (blurSigma > 0) {
       paint
         ..filterQuality = FilterQuality.high
